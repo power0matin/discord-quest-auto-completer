@@ -6,6 +6,15 @@ The format is inspired by [Keep a Changelog](https://keepachangelog.com/), and v
 
 ## [Unreleased]
 
+### Security
+- Reworked `EnableDevTools.ps1` to preserve existing Discord settings, validate the JSON document, create a backup, and replace the file atomically.
+- Removed automatic Discord process termination/restart from the DevTools helper.
+- Replaced remote `iex(iwr ...)` execution instructions with a download, inspection, and local execution flow.
+
+### Tests
+- Added Windows PowerShell integration coverage for preview mode, settings preservation, backup creation, idempotency, and malformed JSON handling.
+- Added cross-platform static security regression checks for the DevTools helper and documentation.
+
 ### Fixed
   * Fixed `PLAY_ON_DESKTOP` quests on newer Discord client builds by reading application IDs from `taskConfigV2` task definitions.
   * Fixed desktop game detection compatibility by extending `RunningGameStore` patching to modern game visibility and candidate views.
