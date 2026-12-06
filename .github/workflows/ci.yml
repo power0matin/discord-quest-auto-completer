@@ -15,6 +15,8 @@ jobs:
         run: node --check quest_completer.js
       - name: Run runtime reliability fault-injection tests
         run: node tests/reliability.test.js
+      - name: Run repository security regression checks
+        run: node tests/security.test.js
       - name: Validate markdown files exist and are non-empty
         run: |
           set -e
@@ -24,6 +26,14 @@ jobs:
               test -s "$file"
             fi
           done
+
+  powershell-security:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run DevTools helper integration tests
+        shell: pwsh
+        run: ./tests/EnableDevTools.Tests.ps1
 
   validate:
     runs-on: ubuntu-latest
