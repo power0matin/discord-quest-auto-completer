@@ -26,6 +26,7 @@ jobs:
             }
 
   label:
+    if: github.event_name == 'issues'
     runs-on: ubuntu-latest
     steps:
       - name: Auto-label issues
@@ -33,6 +34,11 @@ jobs:
         with:
           script: |
             const issue = context.payload.issue;
+            if (!issue) {
+              core.notice('Skipping auto-labeling because this event has no issue payload.');
+              return;
+            }
+
             const labels = [];
             
             if (issue.title.toLowerCase().includes('bug')) {

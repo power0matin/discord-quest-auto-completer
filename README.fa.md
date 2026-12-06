@@ -123,11 +123,25 @@
 
 ## فعال‌سازی DevTools (ویندوز)
 
-اگر DevTools در دیسکورد غیرفعال است، آن را با این دستور فعال کنید:
+این اسکریپت فقط تنظیم DevTools را تغییر می‌دهد، سایر تنظیمات Discord را حفظ می‌کند و پیش از جایگزینی فایل قبلی از آن نسخه پشتیبان می‌سازد. اسکریپت Discord را متوقف یا دوباره اجرا نمی‌کند.
+
+۱. Discord را خودت ببند تا هنگام ویرایش، فایل تنظیمات را بازنویسی نکند.
+۲. فایل [EnableDevTools.ps1](https://raw.githubusercontent.com/power0matin/discord-quest-auto-completer/main/EnableDevTools.ps1) را دانلود و پیش از اجرا بررسی کن.
+۳. در PowerShell و در پوشه فایل، ابتدا تغییر را به‌صورت آزمایشی بررسی کن:
 
 ```powershell
-powershell -w h -ep B -c "iex(iwr https://raw.githubusercontent.com/power0matin/discord-quest-auto-completer/main/EnableDevTools.ps1)"
+.\EnableDevTools.ps1 -WhatIf
 ```
+
+۴. برای اعمال تغییر:
+
+```powershell
+.\EnableDevTools.ps1
+```
+
+برای Discord PTB، Canary یا مسیر سفارشی، مسیر دقیق فایل تنظیمات را با پارامتر `-SettingsPath` بده. اگر JSON فعلی خراب باشد، اسکریپت بدون تغییر فایل اصلی متوقف می‌شود. پس از پایان، Discord را خودت اجرا کن.
+
+اسکریپت را مستقیماً از طریق زنجیره اجرای کد از راه دور مانند `iex(iwr ...)` اجرا نکن؛ ابتدا دانلود و بررسی کن و سپس فایل محلی را اجرا کن.
 
 ## یکپارچه‌سازی Vencord
 
