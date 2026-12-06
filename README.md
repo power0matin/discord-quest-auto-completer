@@ -129,11 +129,25 @@ The script includes a **settings panel** (gear icon in dashboard) with these opt
 
 ## Enabling DevTools (Windows)
 
-If DevTools is disabled in Discord, enable it with:
+The helper updates only the DevTools setting and preserves the rest of your Discord settings. It creates a backup before replacing an existing file and never stops or starts Discord for you.
+
+1. Close Discord manually so it cannot overwrite the settings file while it is being edited.
+2. Download [EnableDevTools.ps1](https://raw.githubusercontent.com/power0matin/discord-quest-auto-completer/main/EnableDevTools.ps1) and inspect the file before running it.
+3. Open PowerShell in the downloaded file's directory and preview the change:
 
 ```powershell
-powershell -w h -ep B -c "iex(iwr https://raw.githubusercontent.com/power0matin/discord-quest-auto-completer/main/EnableDevTools.ps1)"
+.\EnableDevTools.ps1 -WhatIf
 ```
+
+4. Apply the change:
+
+```powershell
+.\EnableDevTools.ps1
+```
+
+For Discord PTB, Canary, or a custom installation, pass the exact settings path with `-SettingsPath`. The helper rejects malformed JSON without changing the original file. Start Discord manually after the script finishes.
+
+Do not execute a downloaded script through a remote `iex(iwr ...)` pipeline. Download it, inspect it, and run the local file instead.
 
 ## Vencord Integration
 
