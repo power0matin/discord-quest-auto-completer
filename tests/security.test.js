@@ -13,7 +13,7 @@ assert.match(helper, /SupportsShouldProcess\s*=\s*\$true/i);
 assert.match(helper, /ConvertFrom-Json/i);
 assert.match(helper, /ConvertTo-Json\s+-Depth\s+100/i);
 assert.match(helper, /System\.IO\.File\]::Replace/i);
-assert.match(helper, /Copy-Item\s+-LiteralPath/i);
+assert.match(helper, /System\.IO\.File\]::Replace\(\$tempPath,\s*\$SettingsPath,\s*\$backupPath\)/i);
 assert.match(helper, /backup\./i);
 assert.match(helper, /SettingsPath/i);
 assert.doesNotMatch(helper, /\bStop-Process\b/i);
