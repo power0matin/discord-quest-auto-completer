@@ -29,7 +29,7 @@ try {
         nested = [ordered]@{ keep = $true; count = 7 }
         DANGEROUS_ENABLE_DEVTOOLS_ONLY_ENABLE_IF_YOU_KNOW_WHAT_YOURE_DOING = $false
     }
-    $encoding = New-Object System.Text.UTF8Encoding($false)
+    $encoding = New-Object System.Text.UTF8Encoding -ArgumentList $false
     [System.IO.File]::WriteAllText($settingsPath, ($initial | ConvertTo-Json -Depth 20), $encoding)
 
     $before = [System.IO.File]::ReadAllText($settingsPath)
