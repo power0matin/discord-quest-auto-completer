@@ -71,8 +71,7 @@ try {
 
     if ($settingsExists) {
         $backupPath = "$SettingsPath.backup.$([guid]::NewGuid().ToString('N'))"
-        Copy-Item -LiteralPath $SettingsPath -Destination $backupPath -ErrorAction Stop
-        [System.IO.File]::Replace($tempPath, $SettingsPath, $null)
+        [System.IO.File]::Replace($tempPath, $SettingsPath, $backupPath)
     }
     else {
         [System.IO.File]::Move($tempPath, $SettingsPath)
