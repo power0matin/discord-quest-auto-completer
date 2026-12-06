@@ -66,7 +66,7 @@ $tempPath = Join-Path $settingsDirectory (".settings.$([guid]::NewGuid().ToStrin
 $backupPath = $null
 
 try {
-    $encoding = New-Object System.Text.UTF8Encoding($false)
+    $encoding = New-Object System.Text.UTF8Encoding -ArgumentList $false
     [System.IO.File]::WriteAllText($tempPath, $updatedJson + [Environment]::NewLine, $encoding)
 
     if ($settingsExists) {
