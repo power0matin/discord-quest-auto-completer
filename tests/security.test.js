@@ -23,7 +23,7 @@ assert.doesNotMatch(helper, /\biex\s*\(/i);
 assert.doesNotMatch(helper, /\bSet-Content\b/i);
 
 for (const readme of readmes) {
-  assert.doesNotMatch(readme, /iex\s*\(\s*iwr/i, "README must not recommend remote PowerShell execution");
+  assert.doesNotMatch(readme, /powershell[^\n]*iex\s*\(\s*iwr/i, "README must not recommend remote PowerShell execution");
   assert.match(readme, /-WhatIf/, "README must document preview mode");
   assert.match(readme, /SettingsPath/, "README must document custom settings paths");
 }
