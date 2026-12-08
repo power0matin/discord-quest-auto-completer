@@ -37,7 +37,8 @@
   <img
     src="assets/questmaster-dashboard.png"
     alt="QuestMaster dashboard preview"
-    width="100%"
+    max-width="378"
+    max-height="545"
   />
 </p>
 
@@ -45,7 +46,8 @@
   <img
     src="assets/questmaster-settings.png"
     alt="QuestMaster settings panel preview"
-    width="100%"
+    max-width="375"
+    max-height="374"
   />
 </p>
 
