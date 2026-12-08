@@ -31,7 +31,10 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Run DevTools helper integration tests
+      - name: Run DevTools helper integration tests (Windows PowerShell 5.1)
+        shell: powershell
+        run: ./tests/EnableDevTools.Tests.ps1
+      - name: Run DevTools helper integration tests (PowerShell 7)
         shell: pwsh
         run: ./tests/EnableDevTools.Tests.ps1
 
