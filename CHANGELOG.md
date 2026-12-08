@@ -15,6 +15,7 @@ The format is inspired by [Keep a Changelog](https://keepachangelog.com/), and v
 ### Tests
 - Added Windows PowerShell integration coverage for preview mode, settings preservation, backup creation, idempotency, and malformed JSON handling.
 - Added cross-platform static security regression checks for the DevTools helper and documentation.
+- Guard the single canonical version-tag release workflow and its required write permission.
 - Run DevTools integration tests under both Windows PowerShell 5.1 and PowerShell 7.
 
 ### CI/CD
