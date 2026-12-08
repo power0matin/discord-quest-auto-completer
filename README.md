@@ -36,14 +36,16 @@
 <p align="center">
   <img
     src="assets/questmaster-dashboard.png"
-    alt="QuestMaster dashboard"
+    alt="QuestMaster dashboard preview"
+    width="100%"
   />
 </p>
 
 <p align="center">
   <img
     src="assets/questmaster-settings.png"
-    alt="QuestMaster settings panel"
+    alt="QuestMaster settings panel preview"
+    width="100%"
   />
 </p>
 
