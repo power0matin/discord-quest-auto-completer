@@ -30,14 +30,16 @@
 <p align="center">
   <img
     src="assets/questmaster-dashboard.png"
-    alt="داشبورد QuestMaster"
+    alt="پیش‌نمایش داشبورد QuestMaster"
+    width="100%"
   />
 </p>
 
 <p align="center">
   <img
     src="assets/questmaster-settings.png"
-    alt="پنل تنظیمات QuestMaster"
+    alt="پیش‌نمایش پنل تنظیمات QuestMaster"
+    width="100%"
   />
 </p>
 
