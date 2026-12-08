@@ -27,23 +27,28 @@
   <b>تکمیل خودکار کوئست دیسکورد</b> | <b>اسکریپت کوئست</b> | <b>اتوماسیون کوئست</b> | <b>ربات کوئست</b>
 </p>
 
-<p align="center">
-  <img
-    src="assets/questmaster-dashboard.png"
-    alt="پیش‌نمایش داشبورد QuestMaster"
-    max-width="378"
-    max-height="545"
-  />
-</p>
-
-<p align="center">
-  <img
-    src="assets/questmaster-settings.png"
-    alt="پیش‌نمایش پنل تنظیمات QuestMaster"
-    max-width="375"
-    max-height="374"
-  />
-</p>
+<table width="100%">
+  <tr>
+    <th width="50%" align="center">داشبورد</th>
+    <th width="50%" align="center">تنظیمات</th>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img
+        src="assets/questmaster-dashboard.png"
+        alt="پیش‌نمایش داشبورد QuestMaster"
+        width="100%"
+      />
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img
+        src="assets/questmaster-settings.png"
+        alt="پیش‌نمایش پنل تنظیمات QuestMaster"
+        width="100%"
+      />
+    </td>
+  </tr>
+</table>
 
 ## سلب مسئولیت
 
