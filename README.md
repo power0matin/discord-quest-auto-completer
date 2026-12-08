@@ -33,23 +33,28 @@
 
 ## Preview
 
-<p align="center">
-  <img
-    src="assets/questmaster-dashboard.png"
-    alt="QuestMaster dashboard preview"
-    max-width="378"
-    max-height="545"
-  />
-</p>
-
-<p align="center">
-  <img
-    src="assets/questmaster-settings.png"
-    alt="QuestMaster settings panel preview"
-    max-width="375"
-    max-height="374"
-  />
-</p>
+<table width="100%">
+  <tr>
+    <th width="50%" align="center">Dashboard</th>
+    <th width="50%" align="center">Settings</th>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img
+        src="assets/questmaster-dashboard.png"
+        alt="QuestMaster dashboard preview"
+        width="100%"
+      />
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img
+        src="assets/questmaster-settings.png"
+        alt="QuestMaster settings panel preview"
+        width="100%"
+      />
+    </td>
+  </tr>
+</table>
 
 ## Disclaimer
 
