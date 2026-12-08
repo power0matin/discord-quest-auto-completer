@@ -11,6 +11,7 @@ const readmes = [
 
 assert.match(helper, /SupportsShouldProcess\s*=\s*\$true/i);
 assert.match(helper, /ConvertFrom-Json/i);
+assert.match(helper, /\$settings\[\$flagName\]\s+-is\s+\[bool\]/i, "The DevTools flag must be checked as a Boolean");
 assert.match(helper, /ConvertTo-Json\s+-Depth\s+100/i);
 assert.match(helper, /System\.IO\.File\]::Replace/i);
 assert.match(helper, /System\.IO\.File\]::Replace\(\$tempPath,\s*\$SettingsPath,\s*\$backupPath\)/i);
