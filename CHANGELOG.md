@@ -10,10 +10,15 @@ The format is inspired by [Keep a Changelog](https://keepachangelog.com/), and v
 - Reworked `EnableDevTools.ps1` to preserve existing Discord settings, validate the JSON document, create a backup, and replace the file atomically.
 - Removed automatic Discord process termination/restart from the DevTools helper.
 - Replaced remote `iex(iwr ...)` execution instructions with a download, inspection, and local execution flow.
+- Treat the DevTools flag as enabled only when its JSON value is the Boolean `true`; string and numeric lookalikes are normalized safely.
 
 ### Tests
 - Added Windows PowerShell integration coverage for preview mode, settings preservation, backup creation, idempotency, and malformed JSON handling.
 - Added cross-platform static security regression checks for the DevTools helper and documentation.
+- Run DevTools integration tests under both Windows PowerShell 5.1 and PowerShell 7.
+
+### CI/CD
+- Keep tag-based release creation and generated release notes in the single canonical `release.yml` workflow; remove redundant workflows that attempted duplicate release operations or only logged static notes.
 
 ### Fixed
   * Fixed `PLAY_ON_DESKTOP` quests on newer Discord client builds by reading application IDs from `taskConfigV2` task definitions.
