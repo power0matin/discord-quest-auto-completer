@@ -2,6 +2,7 @@ $ErrorActionPreference = "Stop"
 Set-StrictMode -Version Latest
 
 $scriptPath = Join-Path (Split-Path -Parent $PSScriptRoot) "EnableDevTools.ps1"
+$flagName = "DANGEROUS_ENABLE_DEVTOOLS_ONLY_ENABLE_IF_YOU_KNOW_WHAT_YOURE_DOING"
 if (-not (Test-Path -LiteralPath $scriptPath -PathType Leaf)) {
     throw "EnableDevTools.ps1 was not found: $scriptPath"
 }
@@ -66,6 +67,19 @@ try {
     }
     Assert-True $failedAsExpected "Malformed JSON must be rejected"
     Assert-True (([System.IO.File]::ReadAllText($invalidPath)) -ceq $invalidBefore) "Malformed settings must remain unchanged"
+
+    $wrongTypeValues = @("true", 1)
+    foreach ($wrongType in $wrongTypeValues) {
+        $wrongTypePath = Join-Path $tempRoot ("wrong-type-{0}.json" -f $wrongType.GetType().Name)
+        $wrongTypeSettings = [ordered]@{ theme = "dark" }
+        $wrongTypeSettings[$flagName] = $wrongType
+        [System.IO.File]::WriteAllText($wrongTypePath, ($wrongTypeSettings | ConvertTo-Json -Depth 20), $encoding)
+
+        & $scriptPath -SettingsPath $wrongTypePath | Out-Null
+        $normalized = Read-JsonFile $wrongTypePath
+        $normalizedFlag = $normalized.PSObject.Properties[$flagName].Value
+        Assert-True (($normalizedFlag -is [bool]) -and $normalizedFlag) "A non-Boolean flag value must be normalized to Boolean true"
+    }
 
     $newPath = Join-Path $tempRoot "new-settings.json"
     & $scriptPath -SettingsPath $newPath | Out-Null

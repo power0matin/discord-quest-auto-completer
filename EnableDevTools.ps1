@@ -49,7 +49,7 @@ if ($settingsExists) {
     }
 }
 
-if ($settings.Contains($flagName) -and $settings[$flagName] -eq $true) {
+if ($settings.Contains($flagName) -and ($settings[$flagName] -is [bool]) -and $settings[$flagName]) {
     Write-Output "Developer Tools are already enabled. No changes were made."
     return
 }
