@@ -23,6 +23,24 @@ assert.doesNotMatch(helper, /\bInvoke-Expression\b/i);
 assert.doesNotMatch(helper, /\biex\s*\(/i);
 assert.doesNotMatch(helper, /\bSet-Content\b/i);
 
+
+const workflowsDir = path.join(root, ".github", "workflows");
+const workflowFiles = fs.readdirSync(workflowsDir).filter((name) => /\\.ya?ml$/i.test(name));
+const tagTriggeredWorkflows = workflowFiles.filter((name) => {
+  const workflow = fs.readFileSync(path.join(workflowsDir, name), "utf8");
+  return /^\\s{2}push:\\s*\\r?\\n\\s{4}tags:\\s*\\r?\\n\\s{6}-\\s*['"]?v\\*['"]?\\s*$/m.test(workflow);
+});
+
+assert.deepEqual(
+  tagTriggeredWorkflows.sort(),
+  ["release.yml"],
+  "Only release.yml may create or update releases for version tags",
+);
+
+const releaseWorkflow = fs.readFileSync(path.join(workflowsDir, "release.yml"), "utf8");
+assert.match(releaseWorkflow, /^\\s{4}permissions:\\s*\\r?\\n\\s{6}contents:\\s*write\\s*$/m);
+assert.match(releaseWorkflow, /generate_release_notes:\\s*true/i);
+
 for (const readme of readmes) {
   assert.doesNotMatch(readme, /powershell[^\n]*iex\s*\(\s*iwr/i, "README must not recommend remote PowerShell execution");
   assert.match(readme, /-WhatIf/, "README must document preview mode");
